@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ente Photos</string>
+    <string name="backup">Backup</string>
+    <string name="widget_memories">Memories</string>
+    <string name="widget_albums">Albums</string>
+    <string name="widget_people">People</string>
+    <string name="widget_click_to_customise">Tap to customize</string>
+</resources>

@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer precision camera/contact-sheet frame (44% of 108dp safe zone) -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:pathData="M39.7,30.2 H68.3 A9.5,9.5 0 0 1 77.8,39.7 V68.3 A9.5,9.5 0 0 1 68.3,77.8 H39.7 A9.5,9.5 0 0 1 30.2,68.3 V39.7 A9.5,9.5 0 0 1 39.7,30.2 Z" />
+    <!-- Viewfinder dot -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M69.2,36.8 A2.1,2.1 0 1 1 69.19,36.8 Z" />
+    <!-- Outer lens ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.4"
+        android:pathData="M54,39.2 A14.8,14.8 0 1 1 53.99,39.2 Z" />
+    <!-- Inner aperture ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2.0"
+        android:pathData="M54,47.0 A7.0,7.0 0 1 1 53.99,47.0 Z" />
+    <!-- Minimal 6-blade shutter lines -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M54,39.5 L57.5,47.9 M66.6,46.8 L60.1,53.9 M66.6,61.2 L57.5,60.1 M54,68.5 L50.5,60.1 M41.4,61.2 L47.9,54.1 M41.4,46.8 L50.5,47.9" />
+</vector>

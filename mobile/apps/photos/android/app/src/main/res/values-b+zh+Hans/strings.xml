@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">恩特照片</string>
+    <string name="backup">备份</string>
+    <string name="widget_memories">回忆</string>
+    <string name="widget_albums">相册</string>
+    <string name="widget_people">人物</string>
+    <string name="widget_click_to_customise">点击自定义</string>
+</resources>
