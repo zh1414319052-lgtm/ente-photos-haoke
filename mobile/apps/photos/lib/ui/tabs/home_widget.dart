@@ -1211,8 +1211,25 @@ class _HomeWidgetState extends State<HomeWidget> {
           height: MediaQuery.systemGestureInsetsOf(context).bottom,
           child: const AbsorbPointer(child: SizedBox.expand()),
         ),
-        Align(
-          alignment: Alignment.bottomCenter,
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height:
+              MediaQuery.paddingOf(context).bottom >
+                  MediaQuery.viewPaddingOf(context).bottom
+              ? MediaQuery.paddingOf(context).bottom
+              : MediaQuery.viewPaddingOf(context).bottom,
+          child: ColoredBox(
+            color: Theme.of(context).brightness == Brightness.dark
+                ? const Color(0xFF171411)
+                : const Color(0xFFF5F1EA),
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
           child: ValueListenableBuilder(
             valueListenable: isOnSearchTabNotifier,
             builder: (context, value, child) {

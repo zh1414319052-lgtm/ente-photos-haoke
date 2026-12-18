@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show ImageFilter;
 
 import 'package:ente_components/theme/theme.dart';
 import 'package:ente_strings/ente_strings.dart';
@@ -11,10 +10,11 @@ import 'package:photos/models/home_tab.dart';
 import "package:photos/models/selected_albums.dart";
 import 'package:photos/models/selected_files.dart';
 
-const double homeBottomNavigationBarHeight = 76;
+const double homeBottomNavigationBarHeight = 78;
 
-/// Style D (Tactile Film & Copper) machined-metal floating dock with a single
-/// lightweight isolated BackdropFilter and recessed active tab slot.
+/// Style D (Tactile Film & Copper) machined-metal dock seated inside a full-width
+/// opaque apron that cleanly covers the system gesture/navigation bar area so
+/// scrolling media and labels never leak below or beside the dock.
 class HomeBottomNavigationBar extends StatefulWidget {
   const HomeBottomNavigationBar(
     this.selectedFiles,
@@ -106,28 +106,58 @@ class _HomeBottomNavigationBarState extends State<HomeBottomNavigationBar> {
         widget.selectedFiles.files.isNotEmpty ||
         widget.selectedAlbums.albums.isNotEmpty;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final media = MediaQuery.of(context);
+    final bottomInset = media.padding.bottom > media.viewPadding.bottom
+        ? media.padding.bottom
+        : media.viewPadding.bottom;
+    final colors = context.componentColors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final apronBg = isDark ? const Color(0xFF171411) : const Color(0xFFF5F1EA);
+    const double topPad = 8;
+    const double bottomPad = 8;
+    const double dockHeight = 62;
+    final double totalHeight = hidden
+        ? 0
+        : (topPad + dockHeight + bottomPad + bottomInset);
 
-    return SafeArea(
-      top: false,
-      child: RepaintBoundary(
-        child: AnimatedContainer(
-          duration: reducedMotion
-              ? Duration.zero
-              : const Duration(milliseconds: 260),
-          curve: Curves.easeInOutCubic,
-          height: hidden ? 0 : homeBottomNavigationBarHeight,
-          child: IgnorePointer(
-            ignoring: hidden,
-            child: SingleChildScrollView(
-              physics: const NeverScrollableScrollPhysics(),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
-                child: _MachinedDockBar(
-                  selectedIndex: currentTabIndex,
-                  showFeed: widget.showFeed,
-                  reducedMotion: reducedMotion,
-                  onTabChange: (index) =>
-                      _onTabChange(index, mode: "OnPressed"),
+    return RepaintBoundary(
+      child: AnimatedContainer(
+        duration: reducedMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 260),
+        curve: Curves.easeInOutCubic,
+        width: double.infinity,
+        height: totalHeight,
+        decoration: BoxDecoration(
+          color: apronBg,
+          border: hidden
+              ? null
+              : Border(top: BorderSide(color: colors.strokeFaint, width: 1)),
+        ),
+        child: IgnorePointer(
+          ignoring: hidden,
+          child: ClipRect(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {},
+              child: SingleChildScrollView(
+                physics: const NeverScrollableScrollPhysics(),
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    14,
+                    topPad,
+                    14,
+                    bottomPad + bottomInset,
+                  ),
+                  child: Center(
+                    child: _MachinedDockBar(
+                      selectedIndex: currentTabIndex,
+                      showFeed: widget.showFeed,
+                      reducedMotion: reducedMotion,
+                      onTabChange: (index) =>
+                          _onTabChange(index, mode: "OnPressed"),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -191,11 +221,11 @@ class _MachinedDockBar extends StatelessWidget {
     final tabIndices = homeTabIndices(showFeed: showFeed);
 
     final topColor = isDark
-        ? const Color(0xEF26221D)
-        : const Color(0xF5FBF9F5);
+        ? const Color(0xFF26221D)
+        : const Color(0xFFFBF9F5);
     final bottomColor = isDark
-        ? const Color(0xF51E1A16)
-        : const Color(0xFAF3EDE3);
+        ? const Color(0xFF1E1A16)
+        : const Color(0xFFF0E9DE);
     final outerBorder = isDark ? const Color(0xFF38312A) : colors.strokeDark;
     final topBevel = isDark ? const Color(0xFF4A4138) : const Color(0xFFFFFFFF);
     final slotBg = isDark ? const Color(0xFF171411) : colors.fillDark;
@@ -208,28 +238,27 @@ class _MachinedDockBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.52 : 0.12),
-              offset: const Offset(0, 8),
-              blurRadius: 20,
+              color: Colors.black.withValues(alpha: isDark ? 0.36 : 0.08),
+              offset: const Offset(0, 4),
+              blurRadius: 12,
             ),
           ],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-            child: Container(
-              height: 62,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [topColor, bottomColor],
-                ),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: outerBorder, width: 1),
+          child: Container(
+            width: double.infinity,
+            height: 62,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [topColor, bottomColor],
               ),
-              child: Stack(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: outerBorder, width: 1),
+            ),
+            child: Stack(
                 children: [
                   Positioned(
                     top: 0,
@@ -348,13 +377,12 @@ class _MachinedDockBar extends StatelessWidget {
                 }),
                     ),
                   ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ),
-    );
+        );
   }
 }
 

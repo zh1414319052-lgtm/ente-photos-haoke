@@ -5,12 +5,12 @@
 > **Modification Notice (AGPL-3.0 §5(a))**: This repository is a **community-modified build** of [ente/ente](https://github.com/ente/ente) (Ente Photos), last modified on 2026-12-18. It is **not** an official release from Ente Technologies. It remains licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) and is provided AS IS without warranty.
 
 - **安装包下载页 / Official Download Page**: https://www.haoke.org/software/ae629c702a1a6d13
-- **当前正式版本 / Current Release**: `1.3.72-haoke.4`（Android `versionCode: 2393`，标签 `v1.3.72-haoke.4`）
+- **当前正式版本 / Current Release**: `1.3.72-haoke.5`（Android `versionCode: 2394`，标签 `v1.3.72-haoke.5`）
 - **上游基线 / Upstream Baseline**: `ente/ente` 标签 `photos-v1.3.72`（提交 `fe659f1687c27d6e32f2ce572809c193612e03df`，`1.3.72+2389`）
 - **Android 包名 / Application ID**: `io.ente.photos.haoke`（与官方 Play 版 `io.ente.photos`、独立版 `io.ente.photos.independent`、F-Droid 版 `io.ente.photos.fdroid` 隔离，可共存）
 - **支持架构与系统 / ABI & OS**: `arm64-v8a`（Android 8.0 / API 26 及以上，`targetSdk 36`；源码保留双 ABI 开关，默认开启 `HAOKE_ARM64_ONLY=1` 以减小体积）
-- **正式包大小与 SHA-256 / APK Size & SHA-256**: `恩特照片_1.3.72-haoke.4_arm64-v8a_正式版.apk` — `179,943,600` 字节（约 `171.61 MiB`）
-  - SHA-256: `c25427a447ec761ee099431b67e9a1c1af6ce72bbec825ab9ec02576bd787006`
+- **正式包大小与 SHA-256 / APK Size & SHA-256**: `恩特照片_1.3.72-haoke.5_arm64-v8a_正式版.apk` — `179,943,600` 字节（约 `171.61 MiB`）
+  - SHA-256: `b5674c60cf827cdd89fa6878a150841ba1817282db02e9714b3d97eb4301a4d1`
 - **签名证书身份 / Signing Certificate**: APK Signature Scheme v2（RSA-4096）
   - DN: `CN=Haoke Tools - Ente Photos, OU=Haoke Community, O=Haoke Tools, C=CN`
   - SHA-256: `8b81bd017416c1f0ef77c7c6bed538047ecacbb37784700a3008f43f156f4297`
@@ -36,6 +36,7 @@
 - Android 宿主补齐 8 个 `zh*`（`恩特照片`）与 20+ 非中文回退目录（`Ente Photos`）。
 
 ### 3. 上游修复移植与本地图库增强（继承自 `haoke.1` / `haoke.2`）
+- **底部导航区与手势条全覆盖（`haoke.5`）**：将机械金属底栏收入全宽不透明承托区（深色 `#171411` / 浅色 `#F5F1EA` + 顶部 `1px` 分割线，与顶栏对称），并将底部安全区/手势条内边距移至背景内部，同时在 `home_widget.dart` 底层补充与手势条等高的不透明 `ColoredBox` 及 `systemNavigationBarContrastEnforced: false`，彻底消除底栏左右边缝、下方与手势条处的底层内容漏出。
 - **MIUI / HyperOS 缩略图加载修复（`haoke.4`）**：新增 `SafeMediaStoreGlide` 绕过 Glide `4.15.1` 的 `QMediaStoreUriLoader` 在 `ACCESS_MEDIA_LOCATION` 为 `REVOKED_COMPAT`（`AppOps=ignore`）时误调用 `MediaStore.setRequireOriginal(uri)` 导致全部图片/视频缩略图空白的问题；同时为 `LocalMediaOriginStager` 增加 `UnsupportedOperationException` / `SecurityException` 回退读取；微调回忆卡片比例（`1.24`）并移除底栏重复无障碍标签。
 - 移植 `photos-v1.3.72` 之后多项上游 PR 修复：`#15398`、`#15393`、`#15572`、`#15418`、`#15427`、`#15563`、`#15570`、`#15559`、`#15459`、`#15598`、`#15580`、`#15400`、`#15474`、`#15576`、`#15564`、`#15491`、`#15584`、`#15523`（含 `#15617` 冗余上传事件去重收紧）。
 - **去元数据分享与保存副本**（`lib/utils/metadata_stripper.dart`）：说明——未直接移植上游 5,049 行含 feature flag 的 Rust PR `#15477`，而是以纯 Dart / Android / 内置 FFmpeg 实现并直接启用（JPEG 无损去 EXIF/XMP/IPTC/COM 或旋转固化、PNG 去 `eXIf`/文本块、HEIC/WebP 重导出、视频 `-map_metadata -1 -c copy`）。
@@ -67,8 +68,8 @@ SIGNING_KEY_ALIAS=your-alias \
 SIGNING_STORE_PASSWORD=*** \
 SIGNING_KEY_PASSWORD=*** \
 flutter build apk \
-  --build-name=1.3.72-haoke.4 \
-  --build-number=2393 \
+  --build-name=1.3.72-haoke.5 \
+  --build-number=2394 \
   --dart-define=cronetHttpNoPlay=true \
   --release \
   --flavor haoke \
@@ -86,9 +87,9 @@ flutter build apk \
 - **多语言核验（PASS）**：`flutter gen-l10n` → `zh_CN` 缺失键数为 `0`（`2402/2402`）。
 - **APK 静态核验（PASS）**：v2 正式签名、16 KB 页对齐（`zipalign -c -P 16 4`）、包名/版本号/SDK 版本、单 ABI `arm64-v8a`、8 个 `zh*` 标签与回退标签、单一启用的 `IconGreen` 入口、`res/PG.png` 通知图标、单色矢量图标及压缩包卫生（0 凭据/本机路径/AppleDouble 残留）均已通过。
 - **物理真机实测（PASS）**：Redmi K30 Pro（Android 12 / SDK 31，`1080×2400 @ 440 dpi`，逻辑宽约 `392.7 dp`，`arm64-v8a`，`zh-CN`）：
-  - `1.3.72-haoke.3` → `1.3.72-haoke.4` 同签名覆盖安装通过；冷启动 `TotalTime: 2,058 ms`；零崩溃、零 `ACCESS_MEDIA_LOCATION` / `GlideExecutor` 报错；
+  - `1.3.72-haoke.3` → `1.3.72-haoke.5` 同签名覆盖安装通过；冷启动 `TotalTime: 2,060 ms`；零崩溃、零 `ACCESS_MEDIA_LOCATION` / `GlideExecutor` 报错；
   - 在 MIUI 12 仅授予「仅在使用中允许」读取照片（`ACCESS_MEDIA_LOCATION` 为 `REVOKED_COMPAT` / `AppOps=ignore`）条件下，首页图库、回忆卡片、相册封面（含视频缩略图）与大图底部胶片条均正常加载；
   - 已核验桌面图标（单入口 `恩特照片` 居中无裁切）、欢迎页、自托管服务器页、设置页、外观/主题（深浅切换与状态栏反色）/语言/应用图标、关于页、「检查浩科版更新」（阶段 A 优雅提示「暂时无法检查更新，请稍后再试」）、年度回顾（Rewind 2026）中文文案与端侧 ML 扫描；
-  - 流畅度（`SurfaceFlinger --latency` 采集 Flutter `SurfaceView(BLAST)#0`，60 Hz 屏，连续 4 次快速滑动 205 项图库，125 个活跃帧）：`p50=16.72ms`、`p90=16.78ms`、`p95=16.80ms`、`p99=16.89ms`，`jank(>1.25x)=0 (0.0%)`，`severe(>2x)=0`，`Choreographer Skipped=0`。
+  - 流畅度（`SurfaceFlinger --latency` 采集 Flutter `SurfaceView(BLAST)#0`，60 Hz 屏，连续 4 次快速滑动 205 项图库，125 个活跃帧）：`p50=16.73ms`、`p90=16.78ms`、`p95=16.82ms`、`p99=16.84ms`，`jank(>1.25x)=0 (0.0%)`，`severe(>2x)=0`，`Choreographer Skipped=0`。
 - **线上更新接口正式回环（`NOT TESTED`）**：阶段 A 尚未切换线上网站条目类型与发布更新，待阶段 B 完成后联调；SAF 导出与本地清理实际删除操作未在用户真实照片上执行写入/删除。
 - **无 Firebase 推送**：与上游 F-Droid 版一致，已剥离 FCM，无实时推送唤醒；前台与 WorkManager 定时同步不受影响。
