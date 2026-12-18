@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> **恩特照片（Ente Photos）浩科社区优化版 / Haoke Community Edition (`1.3.72-haoke.3`, AGPL-3.0)**
+> **恩特照片（Ente Photos）浩科社区优化版 / Haoke Community Edition (`1.3.72-haoke.4`, AGPL-3.0)**
 >
 > 本仓库为 [ente/ente](https://github.com/ente/ente)（`photos-v1.3.72`，提交 `fe659f1687c27d6e32f2ce572809c193612e03df`）的**社区修改版本**（最后修改日期：2026-12-18），并非 Ente Technologies 官方仓库。
 > 详细改动、构建方式、验证状态与签名说明请阅读 **[README_HAOKE.md](README_HAOKE.md)**；安装包请前往 **[浩科工具站软件详情页](https://www.haoke.org/software/ae629c702a1a6d13)** 获取。

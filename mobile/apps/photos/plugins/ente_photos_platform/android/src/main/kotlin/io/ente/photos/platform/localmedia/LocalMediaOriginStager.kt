@@ -22,10 +22,15 @@ internal class LocalMediaOriginStager(
         val originalUri = MediaStore.setRequireOriginal(uri)
         val targetFile = File(targetPath)
         try {
-            val inputStream = contentResolver.openInputStream(originalUri)
-                ?: throw IllegalStateException(
-                    "ContentResolver returned null input stream for localID=$localId",
-                )
+            val inputStream = (try {
+                contentResolver.openInputStream(originalUri)
+            } catch (_: UnsupportedOperationException) {
+                contentResolver.openInputStream(uri)
+            } catch (_: SecurityException) {
+                contentResolver.openInputStream(uri)
+            }) ?: throw IllegalStateException(
+                "ContentResolver returned null input stream for localID=$localId",
+            )
             targetFile.parentFile?.mkdirs()
             inputStream.use { input ->
                 FileOutputStream(targetFile).use { output ->

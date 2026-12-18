@@ -18,6 +18,7 @@ import kotlin.random.Random
 class EnteApplication : Application() {
   override fun onCreate() {
     super.onCreate()
+    SafeMediaStoreGlide.install(this)
     WorkmanagerDebug.setCurrent(EnteWorkmanagerDebugHandler())
     ForegroundHeartbeat.install(this)
     BackgroundManagerPlugin.install(this) {
